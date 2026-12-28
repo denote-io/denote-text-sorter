@@ -165,6 +165,13 @@ describe("vault categories", () => {
     });
   });
 
+  it("does not send an errand to a folder over one everyday word", async () => {
+    const sorter = await startSorter({ categorySource: "folders", subcategorySource: "both" }, {
+      ...VAULT, source: "- [ ] pick up the parcel\n- [ ] return library books",
+    });
+    expect((await sorter.sort()).blurbs[0].category).toBeNull();
+  });
+
   it("never overwrites a note that has the same name", async () => {
     const sorter = await startSorter({ subcategorySource: "none", categories: "Finance" }, {
       folders: ["Finance"],

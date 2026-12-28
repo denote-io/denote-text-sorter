@@ -29,12 +29,12 @@ export const BUILTIN_CATEGORIES: readonly BuiltinCategory[] = [
     words: "money finance financial bank cost price euro dollar pound eur usd gbp paid pay payment",
     subcategories: {
       "Bills and invoices":
-        "bill invoice pay payment due overdue receipt subscription renewal charge utility",
+        "bill invoice pay payment due overdue receipt subscription renewal utility",
       "Budget and savings":
         "budget saving savings spend spending expense income monthly emergency fund account balance",
       Investments:
-        "invest investment stock share etf fund portfolio dividend bond crypto broker pension market",
-      Taxes: "tax taxes vat deduction accountant fiscal return declaration irs refund",
+        "invest investment stock etf fund portfolio dividend bond crypto broker pension",
+      Taxes: "tax taxes vat deduction accountant fiscal declaration irs refund",
     },
   },
   {
@@ -44,7 +44,7 @@ export const BUILTIN_CATEGORIES: readonly BuiltinCategory[] = [
     subcategories: {
       Repairs:
         "repair fix broken leak leaking plumber electrician boiler tap drill screw paint wall door window roof",
-      Cleaning: "clean cleaning laundry wash vacuum dust dishes tidy declutter trash bin mop",
+      Cleaning: "clean cleaning laundry vacuum dust dishes tidy declutter trash bin mop",
       Cooking:
         "recipe cook cooking bake oven dinner lunch breakfast ingredient flour sauce simmer tablespoon teaspoon",
       Garden: "garden plant water soil seed lawn mow tree flower prune compost balcony",

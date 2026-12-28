@@ -50,7 +50,7 @@ the order of the texts, not their content.
 When a category belongs to a folder of your vault, a text shows where it can go:
 
 - **Add to** a note appends the text to that existing note.
-- **Create** makes a new note in that folder, named after the first words of the
+- **New note in** a folder creates a note there, named after the first words of the
   text. It never replaces a note.
 
 The text then leaves the inbox. **File all** does this for every text that has a
