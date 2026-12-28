@@ -9,16 +9,12 @@ This is an optional [Denote](https://github.com/denote-io/denote) plugin. Its
 user guide is [guide.md](guide.md); Denote shows the same guide in
 **Settings → Plugins**.
 
-## Status
+## Install
 
-The plugin needs the `text-sorter` capability of plugin SDK 0.5.0 and a Denote
-version that supports it. Neither is released yet. Until then:
-
-- `package.json` pins the latest released SDK. Link an SDK checkout that has the
-  capability, as described below.
-- `compatibility.minimumDenoteVersion` names the latest published Denote release,
-  because development builds report that version. Raise it to the first release
-  with the capability before publishing the plugin.
+The plugin needs Denote 1.3.0 or newer. Enable **Text Sorter** from
+**Settings → Plugins** in Denote. Denote downloads the release archive pinned in
+its catalog, verifies its size and SHA-256 digest, and only then loads the
+plugin in an isolated worker.
 
 ## Development
 
@@ -26,7 +22,6 @@ Use the Node.js version in `.node-version`.
 
 ```bash
 npm ci
-npm install --no-save --ignore-scripts ../denote-plugin-sdk   # until SDK 0.5.0 is released
 npm run typecheck
 npm test
 npm run check     # manifest, guide, and import boundaries
