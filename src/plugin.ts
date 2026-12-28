@@ -1,5 +1,6 @@
 import {
   isCalendarNotePath,
+  MAX_PLUGIN_TEXT_SORTER_BLURBS,
   type PluginActivationContext,
   type PluginTextSorterRequest,
   type PluginTextSorterResult,
@@ -37,13 +38,15 @@ export async function sortInbox(
 ): Promise<PluginTextSorterResult> {
   const { edit } = request;
   const categories = buildCategories(settings, request.notes, request.folders);
-  const sort = (source: string) =>
-    sortBlurbs(
-      parseInbox(source).blurbs,
-      categories,
-      assignments.entries,
-      settings.strictness,
-    );
+  const sort = (text: string) => {
+    const { blurbs } = parseInbox(text);
+    if (blurbs.length > MAX_PLUGIN_TEXT_SORTER_BLURBS) {
+      throw new Error(
+        `The inbox can hold up to ${MAX_PLUGIN_TEXT_SORTER_BLURBS} texts. File or remove some first.`,
+      );
+    }
+    return sortBlurbs(blurbs, categories, assignments.entries, settings.strictness);
+  };
   let source = request.source;
   const inbox = parseInbox(source);
   const rewrite = (texts: readonly string[]) =>

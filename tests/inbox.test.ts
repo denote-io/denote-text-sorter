@@ -50,6 +50,13 @@ describe("inbox note", () => {
   });
 });
 
+it("refuses to grow past the text limit and leaves the note alone", async () => {
+  const source = Array.from({ length: 1_000 }, (_, index) => `Text ${index}`).join("\n\n---\n\n");
+  const sorter = await startSorter({}, { source });
+  await expect(sorter.sort({ type: "capture", text: "One more" })).rejects.toThrow("up to 1000 texts");
+  expect(sorter.source()).toBe(source);
+});
+
 describe("settings and names", () => {
   it("keeps the inbox inside the vault and Markdown", () => {
     expect(parseSettings({ inboxNote: " /Notes\\Dump " }).inboxNote).toBe("Notes/Dump.md");
