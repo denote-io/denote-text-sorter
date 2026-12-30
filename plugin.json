@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "denote.text-sorter",
   "name": "Text Sorter",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Dump text into one note and have it sorted by topic with BM25, into your own categories or your vault folders.",
   "publisher": {
     "name": "Denote",
